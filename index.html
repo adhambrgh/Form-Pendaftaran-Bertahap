@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Pendaftaran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wadah">
+    <header class="header">
+      <h1>Pendaftaran Akun</h1>
+      <p id="indikator" class="indikator" aria-live="polite">Langkah 1 / 3</p>
+    </header>
+
+    <form id="form" novalidate>
+      <section id="langkah-1" class="langkah" aria-labelledby="judul-1">
+        <h2 id="judul-1">Data Diri</h2>
+        <div class="field">
+          <label for="nama">Nama lengkap</label>
+          <input id="nama" name="nama" type="text" autocomplete="name" aria-describedby="err-nama" />
+          <p id="err-nama" class="error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="err-email" />
+          <p id="err-email" class="error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="telepon">Nomor telepon</label>
+          <input id="telepon" name="telepon" type="tel" inputmode="numeric" autocomplete="tel" aria-describedby="err-telepon" />
+          <p id="err-telepon" class="error" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="langkah-2" class="langkah" aria-labelledby="judul-2" hidden>
+        <h2 id="judul-2">Alamat</h2>
+        <div class="field">
+          <label for="kota">Kota</label>
+          <input id="kota" name="kota" type="text" autocomplete="address-level2" aria-describedby="err-kota" />
+          <p id="err-kota" class="error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="kode_pos">Kode pos</label>
+          <input id="kode_pos" name="kode_pos" type="text" inputmode="numeric" autocomplete="postal-code" aria-describedby="err-kode_pos" />
+          <p id="err-kode_pos" class="error" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="langkah-3" class="langkah" aria-labelledby="judul-3" hidden>
+        <h2 id="judul-3">Ringkasan</h2>
+        <div id="ringkasan" class="ringkasan"></div>
+        <p class="hint">Periksa kembali data kamu. Kalau ada yang salah, tekan Kembali.</p>
+      </section>
+
+      <div class="nav">
+        <button type="button" id="kembali" class="btn btn-ghost">Kembali</button>
+        <button type="submit" id="lanjut" class="btn btn-primary">Lanjut</button>
+        <button type="submit" id="kirim" class="btn btn-primary" hidden>Kirim</button>
+      </div>
+    </form>
+
+    <section id="hasil" class="hasil" hidden aria-live="polite">
+      <h2>Pendaftaran berhasil!</h2>
+      <p>Data kamu sudah tercatat. Berikut datanya:</p>
+      <pre id="hasil-json"></pre>
+      <button type="button" id="daftar-lagi" class="btn btn-ghost">Daftar lagi</button>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
